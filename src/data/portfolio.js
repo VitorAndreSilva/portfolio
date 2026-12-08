@@ -18,7 +18,7 @@ export const projectGroups = [
       {
         name: 'Downloader',
         image: 'pessoal/downloader_example.png',
-        url: 'https://downloader-project-96e6.vercel.app/welcome',
+        url: 'https://downloader-project-96e6.vercel.app/',
         category: 'Aplicação web',
         description:
           'Um projeto pessoal para explorar o desenvolvimento de uma ferramenta de downloads na web.',
@@ -44,7 +44,7 @@ export const projectGroups = [
         url: 'https://aqua.michalski.app/',
         category: 'Plataforma web',
         description:
-          'Uma plataforma com mapas e câmeras, construída em equipe para acompanhar informações em um só lugar.',
+          'Plataforma de gestão de monitoramento pluviomátrico em Joinville e região, prevendo e analisando em tempo real a ocorrência de eventos climáticos extremos.',
       },
       {
         name: 'Portal do Corpo Humano',
@@ -52,7 +52,7 @@ export const projectGroups = [
         url: 'https://front-end-body-human-portal.vercel.app/',
         category: 'Educação',
         description:
-          'Um portal dedicado ao corpo humano, unindo desenvolvimento web e conteúdo educativo em um projeto colaborativo.',
+          'Um portal dedicado ao estudo do corpo humano, unindo desenvolvimento web e conteúdo educativo em um projeto colaborativo.',
       },
       {
         name: 'Inceptum',
@@ -60,7 +60,7 @@ export const projectGroups = [
         url: 'https://4000.michalski.app/',
         category: 'Aplicação web',
         description:
-          'Um projeto desenvolvido em grupo, reunindo diferentes ideias e aprendizados em uma experiência para a web.',
+          'Um projeto de gestão de equipes e eventos, reunindo diferentes ideias e aprendizados em uma experiência para a web.',
       },
     ],
   },

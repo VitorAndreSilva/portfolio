@@ -22,8 +22,7 @@ const year = new Date().getFullYear()
         <p class="eyebrow"><span class="tiny-line"></span> DESENVOLVIMENTO WEB</p>
         <h1 id="intro-title">Olá, eu sou<br />Vitor André<span class="coral">.</span></h1>
         <p class="hero-description">
-          Transformando ideias em experiências para a internet. Um projeto e um novo aprendizado de
-          cada vez.
+          Desenvolvimento de soluções e aplicações WEB, conectando a tecnologia às necessidades e demandas reais da atualidade.
         </p>
         <div class="hero-actions">
           <a class="button" href="#projetos"
@@ -45,7 +44,7 @@ const year = new Date().getFullYear()
           />
         </div>
         <span class="portrait-note"
-          ><span aria-hidden="true">&lt;/&gt;</span> Ideias em construção</span
+          ><span aria-hidden="true">&lt;/&gt;</span>Informática para Internet</span
         >
       </div>
     </section>
@@ -53,21 +52,28 @@ const year = new Date().getFullYear()
     <section id="sobre" class="about-band" aria-labelledby="about-title">
       <div class="wrap about-layout">
         <div>
-          <p class="eyebrow">UM POUCO SOBRE MIM</p>
-          <h2 id="about-title">Curiosidade que<br />vira código.</h2>
+          <!--<p class="eyebrow">UM POUCO SOBRE MIM</p>-->
+          <h2 id="about-title">Um pouco<br />sobre mim.</h2>
         </div>
         <div class="about-copy">
           <p>
-            Sou Vitor André e este é um recorte da minha trajetória na área de Informática para
-            Internet. Aqui, reúno projetos que nasceram de estudos, ideias próprias e da troca com
-            outras pessoas.
+            Sou Vitor André, desenvolvedor Full Stack e formado em técnico em Informática para Internet pelo Instituto Federal Catarinense.
           </p>
           <p>
-            Cada entrega representa uma oportunidade de aprender, resolver problemas e construir
+            Minha atuação está voltada ao desenvolvimento de aplicações web, com especial interesse em arquitetura de backend, construção de APIs REST, integração de sistemas e desenvolvimento de interfaces.
+          </p>
+          <p>
+            Ao longo da minha formação, desenvolvi projetos individuais e colaborativos que me permitiram trabalhar com diferentes tecnologias, arquiteturas e desafios reais de desenvolvimento de software.
+          </p>
+          <p>
+            Busco construir soluções que conciliem funcionalidade, qualidade técnica e uma boa experiência para o usuário.
+          </p>
+          <p>
+            Cada demanda representa uma oportunidade de aprender, resolver problemas e construir
             experiências para a web.
           </p>
           <div class="skills" aria-label="Tecnologias deste portfólio">
-            <span>Vue.js</span><span>JavaScript</span><span>HTML & CSS</span>
+            <span>Vue.js</span><span>JavaScript</span><span>HTML & CSS</span><span>Python</span><span>Django</span>
           </div>
         </div>
       </div>
@@ -79,7 +85,6 @@ const year = new Date().getFullYear()
           <p class="eyebrow">IDEIAS QUE GANHARAM FORMA</p>
           <h2 id="projects-title">Projetos selecionados<span class="coral">.</span></h2>
         </div>
-        <span class="project-count">05 projetos / muitas descobertas</span>
       </div>
       <nav class="project-nav" aria-label="Categorias de projetos">
         <a href="#pessoais">Pessoais <span>02</span></a
@@ -393,11 +398,6 @@ h2 {
 .section-heading h2 {
   margin-top: 14px;
 }
-.project-count {
-  font-size: 11px;
-  color: var(--muted);
-  padding-bottom: 5px;
-}
 .project-nav {
   display: flex;
   gap: 25px;
@@ -658,10 +658,6 @@ h2 {
   }
   .section-heading {
     display: block;
-  }
-  .project-count {
-    display: block;
-    margin-top: 13px;
   }
   .group-heading {
     display: block;
