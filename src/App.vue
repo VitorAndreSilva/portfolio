@@ -1,5 +1,8 @@
 <script setup>
-import { projectGroups, socials } from './data/portfolio'
+import { education, projectGroups, services, socials } from './data/portfolio'
+import PortfolioIcon from './components/PortfolioIcon.vue'
+
+const email = socials.find((social) => social.url.startsWith('mailto:'))
 
 const asset = (path) => `${import.meta.env.BASE_URL}${path}`
 const year = new Date().getFullYear()
@@ -11,6 +14,7 @@ const year = new Date().getFullYear()
     <a class="wordmark" href="#inicio" aria-label="Vitor André — início">vitor<span>.</span></a>
     <nav aria-label="Navegação principal">
       <a href="#sobre">Sobre</a>
+      <a href="#servicos">Serviços</a>
       <a href="#projetos">Projetos</a>
       <a href="#contato">Contato <span aria-hidden="true">↗</span></a>
     </nav>
@@ -22,7 +26,8 @@ const year = new Date().getFullYear()
         <p class="eyebrow"><span class="tiny-line"></span> DESENVOLVIMENTO WEB</p>
         <h1 id="intro-title">Olá, eu sou<br />Vitor André<span class="coral">.</span></h1>
         <p class="hero-description">
-          Desenvolvimento de soluções e aplicações WEB, conectando a tecnologia às necessidades e demandas reais da atualidade.
+          Desenvolvimento de soluções e aplicações WEB, conectando a tecnologia às necessidades e
+          demandas reais da atualidade.
         </p>
         <div class="hero-actions">
           <a class="button" href="#projetos"
@@ -51,31 +56,68 @@ const year = new Date().getFullYear()
 
     <section id="sobre" class="about-band" aria-labelledby="about-title">
       <div class="wrap about-layout">
-        <div>
-          <!--<p class="eyebrow">UM POUCO SOBRE MIM</p>-->
-          <h2 id="about-title">Um pouco<br />sobre mim.</h2>
+        <div class="about-heading">
+          <p class="eyebrow">TRAJETÓRIA & TECNOLOGIA</p>
+          <h2 id="about-title">Um pouco sobre mim<span class="coral">.</span></h2>
         </div>
-        <div class="about-copy">
-          <p>
-            Sou Vitor André, desenvolvedor Full Stack e formado em técnico em Informática para Internet pelo Instituto Federal Catarinense.
-          </p>
-          <p>
-            Minha atuação está voltada ao desenvolvimento de aplicações web, com especial interesse em arquitetura de backend, construção de APIs REST, integração de sistemas e desenvolvimento de interfaces.
-          </p>
-          <p>
-            Ao longo da minha formação, desenvolvi projetos individuais e colaborativos que me permitiram trabalhar com diferentes tecnologias, arquiteturas e desafios reais de desenvolvimento de software.
-          </p>
-          <p>
-            Busco construir soluções que conciliem funcionalidade, qualidade técnica e uma boa experiência para o usuário.
-          </p>
-          <p>
-            Cada demanda representa uma oportunidade de aprender, resolver problemas e construir
-            experiências para a web.
-          </p>
-          <div class="skills" aria-label="Tecnologias deste portfólio">
-            <span>Vue.js</span><span>JavaScript</span><span>HTML & CSS</span><span>Python</span><span>Django</span>
+        <div class="about-columns">
+          <div class="about-copy">
+            <p>
+              Sou Vitor André, desenvolvedor Full Stack e formado em técnico em Informática para
+              Internet pelo Instituto Federal Catarinense.
+            </p>
+            <p>
+              Minha atuação está voltada ao desenvolvimento de aplicações web, com especial
+              interesse em arquitetura de backend, construção de APIs REST, integração de sistemas e
+              desenvolvimento de interfaces.
+            </p>
+          </div>
+          <div class="about-copy">
+            <p>
+              Ao longo da minha formação, desenvolvi projetos individuais e colaborativos que me
+              permitiram trabalhar com diferentes tecnologias, arquiteturas e desafios reais de
+              desenvolvimento de software.
+            </p>
+            <p>
+              Busco construir soluções que conciliem funcionalidade, qualidade técnica e uma boa
+              experiência para o usuário.
+            </p>
+            <p>
+              Cada demanda representa uma oportunidade de aprender, resolver problemas e construir
+              experiências para a web.
+            </p>
           </div>
         </div>
+        <div class="skills" aria-label="Tecnologias deste portfólio">
+          <span>Vue.js</span><span>JavaScript</span><span>HTML & CSS</span><span>Python</span
+          ><span>Django</span>
+        </div>
+        <section class="education-card" aria-labelledby="education-title">
+          <div class="education-icon"><PortfolioIcon name="education" /></div>
+          <div>
+            <p class="eyebrow" id="education-title">FORMAÇÃO</p>
+            <h3>{{ education.degree }}</h3>
+            <p class="education-institution">
+              {{ education.institution }} · {{ education.campus }}
+            </p>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="servicos" class="services wrap" aria-labelledby="services-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">COMO POSSO AJUDAR</p>
+          <h2 id="services-title">Soluções para a sua ideia<span class="coral">.</span></h2>
+        </div>
+      </div>
+      <div class="services-grid">
+        <article v-for="service in services" :key="service.title" class="service-card">
+          <PortfolioIcon :name="service.icon" />
+          <h3>{{ service.title }}</h3>
+          <p>{{ service.description }}</p>
+        </article>
       </div>
     </section>
 
@@ -148,9 +190,13 @@ const year = new Date().getFullYear()
           </h2>
           <p>Para trocar experiências, falar sobre um projeto ou simplesmente dar um olá.</p>
         </div>
-        <a class="button" :href="socials[3].url" target="_blank" rel="noopener noreferrer"
-          >Fale comigo <span aria-hidden="true">↗</span></a
-        >
+        <div class="contact-actions">
+          <a class="button" :href="socials[3].url" target="_blank" rel="noopener noreferrer"
+            ><PortfolioIcon name="wa" />Fale comigo <span aria-hidden="true">↗</span></a
+          ><a class="email-link" :href="email.url"
+            ><PortfolioIcon name="email" />{{ email.url.replace('mailto:', '') }}</a
+          >
+        </div>
       </div>
     </section>
   </main>
@@ -163,11 +209,15 @@ const year = new Date().getFullYear()
         v-for="social in socials"
         :key="social.name"
         :href="social.url"
-        target="_blank"
-        rel="noopener noreferrer"
-        :aria-label="`${social.name} (nova aba)`"
+        :target="social.url.startsWith('mailto:') ? undefined : '_blank'"
+        :rel="social.url.startsWith('mailto:') ? undefined : 'noopener noreferrer'"
+        :aria-label="
+          social.url.startsWith('mailto:')
+            ? 'Enviar e-mail para davitorandre@gmail.com'
+            : `${social.name} (nova aba)`
+        "
         :title="social.name"
-        >{{ social.label }}<span class="sr-only"> — {{ social.name }}</span></a
+        ><PortfolioIcon :name="social.label" /><span class="sr-only">{{ social.name }}</span></a
       >
     </nav>
   </footer>
@@ -354,8 +404,7 @@ h1 {
 }
 .about-layout {
   display: grid;
-  grid-template-columns: 1fr 1.6fr;
-  gap: 75px;
+  gap: 26px;
 }
 h2 {
   font-size: 34px;
@@ -601,7 +650,7 @@ h2 {
     height: 78px;
   }
   .site-header nav {
-    gap: 20px;
+    gap: 14px;
     font-size: 12px;
   }
   .hero {
@@ -713,6 +762,151 @@ h2 {
   *::before,
   *::after {
     transition: none !important;
+  }
+}
+
+.about-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+.about-layout .skills {
+  margin-top: 0;
+}
+.about-heading h2 {
+  margin-top: 12px;
+}
+.education-card {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  background: white;
+  border: 1px solid #dde9ee;
+  border-radius: 6px;
+  padding: 24px;
+}
+.education-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #edf7fa;
+  color: #21243d;
+  flex-shrink: 0;
+}
+.education-card h3 {
+  font-size: 18px;
+  line-height: 1.5;
+  margin: 8px 0 4px;
+}
+.education-institution {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+.services {
+  padding-block: 64px 0;
+}
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 28px;
+}
+.service-card {
+  padding: 25px 20px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.service-card > svg {
+  color: var(--coral);
+  width: 28px;
+  height: 28px;
+}
+.service-card h3 {
+  font-size: 17px;
+  line-height: 1.4;
+  margin: 18px 0 10px;
+}
+.service-card p {
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+.contact-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+.email-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.email-link:hover {
+  color: var(--coral);
+}
+.footer nav a {
+  width: 36px;
+  height: 36px;
+}
+.footer nav svg {
+  width: 18px;
+  height: 18px;
+}
+@media (max-width: 900px) {
+  .services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .about-columns {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .education-card {
+    padding: 20px;
+    align-items: flex-start;
+  }
+  .education-card h3 {
+    font-size: 16px;
+  }
+  .services {
+    padding-top: 40px;
+  }
+  .contact-actions {
+    margin-top: 25px;
+  }
+  .contact-actions .button {
+    margin-top: 0;
+  }
+  .footer {
+    column-gap: 15px;
+  }
+  .footer nav {
+    gap: 8px;
+  }
+}
+@media (max-width: 420px) {
+  .site-header {
+    flex-wrap: wrap;
+    height: auto;
+    padding-block: 20px;
+    gap: 18px;
+  }
+  .site-header nav {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+  .footer > .wordmark {
+    margin-right: 0;
   }
 }
 </style>

@@ -7,6 +7,7 @@ export const socials = [
   },
   { name: 'Instagram', label: 'ig', url: 'https://www.instagram.com/iamvitorandredasilva/' },
   { name: 'WhatsApp', label: 'wa', url: 'https://wa.me/5547991578502' },
+  { name: 'E-mail', label: 'email', url: 'mailto:davitorandre@gmail.com' },
 ]
 
 export const projectGroups = [
@@ -63,5 +64,34 @@ export const projectGroups = [
           'Um projeto de gestão de equipes e eventos, reunindo diferentes ideias e aprendizados em uma experiência para a web.',
       },
     ],
+  },
+]
+
+export const education = {
+  degree: 'Técnico em Informática para Internet',
+  institution: 'Instituto Federal Catarinense (IFC)',
+  campus: 'Campus Araquari',
+}
+
+export const services = [
+  {
+    title: 'Sites e landing pages',
+    icon: 'window',
+    description: 'Páginas para apresentar sua marca, seus serviços e suas ideias na internet.',
+  },
+  {
+    title: 'Sistemas web',
+    icon: 'code',
+    description: 'Aplicações para organizar processos e atender às necessidades do seu negócio.',
+  },
+  {
+    title: 'Backend e APIs',
+    icon: 'server',
+    description: 'Estrutura, regras de negócio e APIs para conectar os dados à sua aplicação.',
+  },
+  {
+    title: 'Automações e integrações',
+    icon: 'connect',
+    description: 'Conexões entre ferramentas e automação de tarefas para simplificar a rotina.',
   },
 ]
