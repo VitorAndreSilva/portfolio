@@ -30,8 +30,15 @@ export const projectGroups = [
         url: 'https://lamin-instalacoes-dev.vercel.app/',
         category: 'Site institucional',
         description:
-          'Uma presença digital para apresentar a Lamin Instalações e conectar seus serviços a novos clientes.',
+          'Um serviço digital para apresentar a Lamin Instalações e conectar seus serviços a novos clientes.',
       },
+      {
+        name: 'FootballHub',
+        image: 'pessoal/footbalhub_example.png',
+        url: 'https://footballhub-front-cq2rhamiu-vitorandresilvas-projects.vercel.app/#/',
+        category: 'Aplicação web',
+        description: 'Uma aplicação que une aprendizados sobre interfaces a machine learning visando a previsão de resultados de jogos de futebol'
+      }
     ],
   },
   {
